@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-08-24",
+  "lastUpdated": "2026-12-04",
   "places": [
     {
       "name": "Stray Dog",
@@ -128,6 +128,17 @@
       "openDate": "2026-08-15",
       "source": "https://sfstandard.com/2026/08/10/mess-hall-presidio-food-open/",
       "website": "https://presidio.gov/explore/attractions/the-mess-hall"
+    },
+    {
+      "name": "Sutro Hall",
+      "category": "restaurant",
+      "neighborhood": "SoMa (140 New Montgomery St)",
+      "description": "Eastern Mediterranean restaurant from veteran operator Doug Washington (Town Hall, Salt House, Anchor & Hope) taking over the former Mourad space in the Pacific Telephone Building, with an all-gluten-free dessert menu from Tartine co-founder Elizabeth Prueitt.",
+      "openDate": "2026-12-07",
+      "source": "https://sfist.com/2026/11/18/sutro-hall-sets-opening-date-in-former-mourad-space-brings-on-tartines-elizabeth-prueitt/",
+      "lat": 37.7879,
+      "lng": -122.4006,
+      "website": "https://www.opentable.com/r/sutro-hall-san-francisco"
     }
   ]
 }
