@@ -1,6 +1,9 @@
+const PAGE_SIZE = 12;
+
 let allPlaces = [];
 let activeCategory = "all";
 let searchTerm = "";
+let visibleCount = PAGE_SIZE;
 let map = null;
 let markers = [];
 
@@ -10,6 +13,7 @@ const emptyMsg = document.getElementById("empty");
 const searchInput = document.getElementById("search");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const lastUpdatedEl = document.getElementById("lastUpdated");
+const loadMoreBtn = document.getElementById("loadMore");
 
 const CATEGORY_LABELS = {
   restaurant: "Restaurant",
@@ -157,11 +161,22 @@ function renderMap(filtered) {
 
 }
 
+function renderLoadMore(filtered) {
+  const remaining = filtered.length - visibleCount;
+  if (remaining <= 0) {
+    loadMoreBtn.hidden = true;
+    return;
+  }
+  loadMoreBtn.hidden = false;
+  loadMoreBtn.textContent = `Load more (${remaining} left)`;
+}
+
 function render() {
   const filtered = getFiltered();
   emptyMsg.hidden = filtered.length > 0;
   renderMap(filtered);
-  renderList(filtered);
+  renderList(filtered.slice(0, visibleCount));
+  renderLoadMore(filtered);
 }
 
 filterButtons.forEach((btn) => {
@@ -169,12 +184,19 @@ filterButtons.forEach((btn) => {
     filterButtons.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     activeCategory = btn.dataset.category;
+    visibleCount = PAGE_SIZE;
     render();
   });
 });
 
 searchInput.addEventListener("input", (e) => {
   searchTerm = e.target.value;
+  visibleCount = PAGE_SIZE;
+  render();
+});
+
+loadMoreBtn.addEventListener("click", () => {
+  visibleCount += PAGE_SIZE;
   render();
 });
 

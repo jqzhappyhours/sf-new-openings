@@ -272,6 +272,27 @@ h1 {
 
 .card-bottom a:hover { text-decoration: underline; }
 
+.pagination {
+  max-width: 900px;
+  margin: 1.5rem auto 0;
+  text-align: center;
+}
+
+.load-more-btn {
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.load-more-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .empty {
   text-align: center;
   color: var(--muted);
