@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-04",
+  "lastUpdated": "2026-12-05",
   "places": [
     {
       "name": "Stray Dog",
@@ -128,6 +128,104 @@
       "openDate": "2026-08-15",
       "source": "https://sfstandard.com/2026/08/10/mess-hall-presidio-food-open/",
       "website": "https://presidio.gov/explore/attractions/the-mess-hall"
+    },
+    {
+      "name": "Olive Juice",
+      "category": "coffee",
+      "neighborhood": "Lower Haight (354 Divisadero St)",
+      "description": "Olive-oil-centric cafe from designer Hannah Collins Tate (Roy Hospitality) pouring espresso drinks and smoothies alongside salads and pastries, launching as a weekend pop-up ahead of a full 2027 build-out.",
+      "openDate": "2026-10-08",
+      "source": "https://sfstandard.com/2026/09/29/olive-juice-roy-hospitality-divisadero/",
+      "lat": 37.7724,
+      "lng": -122.4376,
+      "website": "https://www.eatolivejuice.com"
+    },
+    {
+      "name": "Shinka",
+      "category": "restaurant",
+      "neighborhood": "Financial District (333 Battery St, inside The Jay hotel)",
+      "description": "Japanese-French fine-dining restaurant from The Omakase Restaurant Group, led by chef Fumio Yonezawa (ex-Jean-Georges Tokyo), replacing Prelude on the ground floor of The Jay hotel.",
+      "openDate": "2026-10-09",
+      "source": "https://sfstandard.com/2026/09/29/sf-best-new-restaurants-bars-october/",
+      "lat": 37.7958,
+      "lng": -122.4005,
+      "website": "https://www.opentable.com/r/shinka-san-francisco"
+    },
+    {
+      "name": "Raising Cane's (Stonestown Galleria)",
+      "category": "restaurant",
+      "neighborhood": "Lakeshore (3251 20th Ave, Stonestown Galleria, near SF State)",
+      "description": "Second San Francisco location of the Louisiana chicken-finger chain, opened in the former McDonald's space at Stonestown Galleria near SF State University.",
+      "openDate": "2026-10-12",
+      "source": "https://www.ktvu.com/news/bay-area-city-got-its-second-raising-canes-span-weeks-drawing-hundreds-grand-opening",
+      "lat": 37.727823,
+      "lng": -122.476487,
+      "website": "https://www.raisingcanes.com"
+    },
+    {
+      "name": "Ritual Coffee Roasters (Financial District)",
+      "category": "coffee",
+      "neighborhood": "Financial District (California & Battery)",
+      "description": "Ritual Coffee Roasters opened its first new standalone cafe since 2015, taking over a former Starbucks space at California and Battery streets downtown.",
+      "openDate": "2026-10-22",
+      "source": "https://www.sfchronicle.com/food/restaurants/article/ritual-coffee-opens-downtown-san-francisco-22479337.php",
+      "lat": 37.7932,
+      "lng": -122.4005,
+      "website": "https://ritualcoffee.com"
+    },
+    {
+      "name": "Bare Bones",
+      "category": "restaurant",
+      "neighborhood": "Parkside (2325 Taraval St)",
+      "description": "Counter-service rotisserie spot from three industry veterans serving whole and half chickens, porchetta, and aji-dipped sides in the former Bearing West space.",
+      "openDate": "2026-10-29",
+      "source": "https://sfstandard.com/2026/10/25/bare-bones-rotisserie-sunset-porchetta/",
+      "lat": 37.7421,
+      "lng": -122.4875
+    },
+    {
+      "name": "Super Duper Burgers (Union Square)",
+      "category": "restaurant",
+      "neighborhood": "Union Square (235 Stockton St)",
+      "description": "Bay Area burger chain's newest location, operating out of a renovated kiosk on the Stockton Street side of Union Square Park under a new five-year lease with SF Rec & Park.",
+      "openDate": "2026-11-10",
+      "source": "https://sfist.com/2026/11/11/super-duper-burgers-opens-in-union-square-plaza-kiosk/",
+      "lat": 37.788,
+      "lng": -122.4058,
+      "website": "https://www.superduperburgers.com"
+    },
+    {
+      "name": "Julius' Castle",
+      "category": "restaurant",
+      "neighborhood": "Telegraph Hill (1541 Montgomery St)",
+      "description": "A century-old cliffside restaurant below Coit Tower that reopened after nearly 20 years, following a long renovation and permitting saga.",
+      "openDate": "2026-11-12",
+      "source": "https://www.sfchronicle.com/food/restaurants/article/julius-castle-restaurant-san-francisco-22490164.php",
+      "lat": 37.8017,
+      "lng": -122.4045,
+      "website": "https://www.juliuscastle.com/"
+    },
+    {
+      "name": "Boho Petite",
+      "category": "bakery",
+      "neighborhood": "Marina (2146 Chestnut St)",
+      "description": "Grab-and-go patisserie from the team behind Marina restaurant Boho, serving croissants, pastries, sandwiches, and Belgian waffles.",
+      "openDate": "2026-11-17",
+      "source": "https://sfstandard.com/arts-culture/new-boutique-grab-go-patisserie-opening-in-the-marina",
+      "lat": 37.8003,
+      "lng": -122.4367,
+      "website": "https://cafebohosf.com"
+    },
+    {
+      "name": "Lady Falcon Coffee Club Roastery",
+      "category": "coffee",
+      "neighborhood": "Parkside (3620 Wawona St, near Ocean Beach)",
+      "description": "First brick-and-mortar roastery and coffee bar from Bay Area coffee company Lady Falcon, a block from Ocean Beach in the former Wise Surfboards space.",
+      "openDate": "2026-11-20",
+      "source": "https://sfstandard.com/2026/11/19/lady-falcon-coffee-sunset-roaster/",
+      "lat": 37.7375,
+      "lng": -122.495,
+      "website": "https://ladyfalconcoffeeclub.com"
     },
     {
       "name": "Sutro Hall",
