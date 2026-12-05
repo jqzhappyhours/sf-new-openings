@@ -11,7 +11,7 @@
       "lat": 37.7524,
       "lng": -122.4091,
       "website": "https://www.instagram.com/straydogsf/",
-      "image": "images/stray-dog.jpg"
+      "image": "https://dcxbsaowzqotqciajczf.supabase.co/storage/v1/object/public/place-photos/1/0.jpg"
     },
     {
       "name": "Cinderella Bakery & Cafe (Mission)",
@@ -35,7 +35,7 @@
       "lat": 37.7787,
       "lng": -122.3958,
       "website": "https://www.instagram.com/saam3.sf/",
-      "image": "images/saam.jpg"
+      "image": "https://dcxbsaowzqotqciajczf.supabase.co/storage/v1/object/public/place-photos/3/0.jpg"
     },
     {
       "name": "Oklava Cafe",
