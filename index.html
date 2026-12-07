@@ -15,7 +15,10 @@
   </header>
 
   <div class="controls">
-    <input type="text" id="search" placeholder="Search by name or neighborhood…">
+    <input type="text" id="search" placeholder="Search by name, cuisine, or neighborhood…">
+    <select id="cuisine" aria-label="Filter by cuisine">
+      <option value="all">All cuisines</option>
+    </select>
     <div class="filters" id="filters">
       <button class="filter-btn active" data-category="all">All</button>
       <button class="filter-btn" data-category="restaurant">Restaurants</button>

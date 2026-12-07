@@ -1,5 +1,6 @@
 let allPlaces = [];
 let activeCategory = "all";
+let activeCuisine = "all";
 let searchTerm = "";
 let map = null;
 let markers = [];
@@ -8,6 +9,7 @@ const grid = document.getElementById("grid");
 const mapEl = document.getElementById("map");
 const emptyMsg = document.getElementById("empty");
 const searchInput = document.getElementById("search");
+const cuisineSelect = document.getElementById("cuisine");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const lastUpdatedEl = document.getElementById("lastUpdated");
 
@@ -47,15 +49,43 @@ function getFiltered() {
 
   const filtered = allPlaces.filter((p) => {
     const matchesCategory = activeCategory === "all" || p.category === activeCategory;
+    const matchesCuisine = activeCuisine === "all" || p.cuisine === activeCuisine;
     const matchesSearch =
       !term ||
       p.name.toLowerCase().includes(term) ||
+      (p.cuisine || "").toLowerCase().includes(term) ||
       (p.neighborhood || "").toLowerCase().includes(term);
-    return matchesCategory && matchesSearch;
+    return matchesCategory && matchesCuisine && matchesSearch;
   });
 
   filtered.sort((a, b) => (b.openDate || "").localeCompare(a.openDate || ""));
   return filtered;
+}
+
+// Cuisine options are built from the data (it's free text, and the weekly
+// scan adds new values) and scoped to the active category. If the selected
+// cuisine doesn't exist in the new category, fall back to "all" rather than
+// leaving the grid empty.
+function renderCuisineOptions() {
+  const counts = {};
+  for (const p of allPlaces) {
+    if (!p.cuisine) continue;
+    if (activeCategory !== "all" && p.category !== activeCategory) continue;
+    counts[p.cuisine] = (counts[p.cuisine] || 0) + 1;
+  }
+
+  if (activeCuisine !== "all" && !counts[activeCuisine]) {
+    activeCuisine = "all";
+  }
+
+  cuisineSelect.innerHTML = '<option value="all">All cuisines</option>';
+  for (const cuisine of Object.keys(counts).sort((a, b) => a.localeCompare(b))) {
+    const option = document.createElement("option");
+    option.value = cuisine;
+    option.textContent = `${cuisine} (${counts[cuisine]})`;
+    cuisineSelect.appendChild(option);
+  }
+  cuisineSelect.value = activeCuisine;
 }
 
 function handleImageError(img) {
@@ -169,8 +199,14 @@ filterButtons.forEach((btn) => {
     filterButtons.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     activeCategory = btn.dataset.category;
+    renderCuisineOptions();
     render();
   });
+});
+
+cuisineSelect.addEventListener("change", (e) => {
+  activeCuisine = e.target.value;
+  render();
 });
 
 searchInput.addEventListener("input", (e) => {
@@ -215,6 +251,7 @@ db.from("places")
     if (latestRefresh) {
       lastUpdatedEl.textContent = `Last updated ${formatTimestamp(latestRefresh)}`;
     }
+    renderCuisineOptions();
     render();
   })
   .catch((err) => {

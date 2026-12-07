@@ -6,14 +6,15 @@ This file is expected to be kept in sync with the codebase — a Claude Code hoo
 
 ## Frontend (static site, no build step)
 
-- **`index.html`** — Page shell. Loads Leaflet (map library) and the Supabase JS client from CDNs, then `config.js` and `app.js`. Contains the empty containers (`#map`, `#grid`) that `app.js` populates, plus the search input and category filter buttons.
+- **`index.html`** — Page shell. Loads Leaflet (map library) and the Supabase JS client from CDNs, then `config.js` and `app.js`. Contains the empty containers (`#map`, `#grid`) that `app.js` populates, plus the search input, the cuisine dropdown (`#cuisine`, options filled in by `app.js`), and category filter buttons.
 - **`style.css`** — All styling for both pages: layout/grid for the place cards, category tag colors, map container sizing, the custom Leaflet marker pin look, and the detail page (photo gallery, review cards, dish chips).
 - **`config.js`** — Public Supabase project URL and anon (read-only) API key, assigned to `window.SUPABASE_URL` / `window.SUPABASE_ANON_KEY`. Safe to commit — row-level security restricts this key to read access (see `supabase/schema.sql`).
 - **`app.js`** — All client-side logic for the list page:
   - Creates a Supabase client with `config.js` credentials and fetches all rows from the `places` table on load.
   - Maps DB rows (snake_case, e.g. `open_date`) to the app's place objects (camelCase, e.g. `openDate`) via `rowToPlace`, including the row `id` used to link to the detail page.
   - Renders the filterable/searchable card grid (`renderList`) and a Leaflet map with one pin per place that has coordinates (`renderMap`/`initMap`). Each card's photo links to `detail.html?id=<place id>`.
-  - Handles category filter buttons and the search box, re-rendering both the grid and map on change.
+  - Handles category filter buttons, the cuisine dropdown, and the search box (matches name, cuisine, or neighborhood), re-rendering both the grid and map on change. All three filters combine (AND).
+  - Builds the cuisine dropdown options from the data (`renderCuisineOptions`), since `cuisine` is free text and the weekly scan adds new values: distinct non-empty cuisines sorted A–Z with counts, scoped to the active category. Switching category resets the cuisine to "All cuisines" if the selected one doesn't exist in the new category. Places with no cuisine only appear under "All cuisines".
   - Falls back to a placeholder colored by category if a place has no image or its image fails to load.
   - Sets the "Last updated" header text from the most recent `created_at`/`enriched_at` across all places (i.e. when a place was actually last added or enriched) — not `openDate`, which is the restaurant's own opening date and doesn't reflect data freshness.
 - **`detail.html`** — Page shell for a single place's detail view. Loads the Supabase JS client, `config.js`, then `detail.js`. Contains a static back link and an empty `#content` container that `detail.js` populates.
