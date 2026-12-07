@@ -7,9 +7,9 @@ const CATEGORY_LABELS = {
 };
 
 const CATEGORY_COLORS = {
-  restaurant: "#c1440e",
-  coffee: "#6f4e37",
-  bakery: "#b8860b",
+  restaurant: "#b8704f",
+  coffee: "#7a5340",
+  bakery: "#d4a04a",
 };
 
 function websiteLabel(url) {
@@ -161,17 +161,19 @@ function initDetailMap(p) {
   if (!mapEl) return;
 
   const map = L.map(mapEl, { scrollWheelZoom: false }).setView([p.lat, p.lng], 15);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    maxZoom: 19,
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: "abcd",
+    maxZoom: 20,
   }).addTo(map);
 
-  const color = CATEGORY_COLORS[p.category] || "#333";
+  const color = CATEGORY_COLORS[p.category] || "#4b3025";
   const icon = L.divIcon({
     className: "map-pin",
     html: `<span style="background:${color}"></span>`,
-    iconSize: [16, 16],
-    iconAnchor: [8, 8],
+    iconSize: [18, 18],
+    iconAnchor: [9, 9],
   });
   const marker = L.marker([p.lat, p.lng], { icon }).addTo(map);
 
