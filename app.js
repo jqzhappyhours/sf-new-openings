@@ -1,8 +1,11 @@
+const PAGE_SIZE = 12;
+
 let allPlaces = [];
 let activeCategory = "all";
 let activeCuisine = "all";
 let newOnly = false;
 let searchTerm = "";
+let visibleCount = PAGE_SIZE;
 let popularIds = new Set();
 let map = null;
 let markers = [];
@@ -16,6 +19,7 @@ const cuisineSelect = document.getElementById("cuisine");
 const newOnlyBtn = document.getElementById("newOnly");
 const filterButtons = document.querySelectorAll(".category-tile");
 const lastUpdatedEl = document.getElementById("lastUpdated");
+const loadMoreBtn = document.getElementById("loadMore");
 
 const CATEGORY_LABELS = {
   restaurant: "Restaurant",
@@ -282,16 +286,28 @@ function renderMap(filtered) {
 
 }
 
+function renderLoadMore(filtered) {
+  const remaining = filtered.length - visibleCount;
+  if (remaining <= 0) {
+    loadMoreBtn.hidden = true;
+    return;
+  }
+  loadMoreBtn.hidden = false;
+  loadMoreBtn.textContent = `Load more (${remaining} left)`;
+}
+
 function render() {
   const filtered = getFiltered();
   emptyMsg.hidden = filtered.length > 0;
   renderMap(filtered);
-  renderList(filtered);
+  renderList(filtered.slice(0, visibleCount));
+  renderLoadMore(filtered);
 }
 
 function setNewOnly(value) {
   newOnly = value;
   newOnlyBtn.setAttribute("aria-pressed", String(value));
+  visibleCount = PAGE_SIZE;
   render();
 }
 
@@ -304,6 +320,7 @@ filterButtons.forEach((btn) => {
     filterButtons.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     activeCategory = btn.dataset.category;
+    visibleCount = PAGE_SIZE;
     renderCuisineOptions();
     render();
   });
@@ -311,6 +328,7 @@ filterButtons.forEach((btn) => {
 
 cuisineSelect.addEventListener("change", (e) => {
   activeCuisine = e.target.value;
+  visibleCount = PAGE_SIZE;
   render();
 });
 
@@ -323,6 +341,12 @@ document.getElementById("viewAllNew").addEventListener("click", () => {
 
 searchInput.addEventListener("input", (e) => {
   searchTerm = e.target.value;
+  visibleCount = PAGE_SIZE;
+  render();
+});
+
+loadMoreBtn.addEventListener("click", () => {
+  visibleCount += PAGE_SIZE;
   render();
 });
 
