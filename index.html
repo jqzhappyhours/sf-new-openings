@@ -4,37 +4,98 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SF New Openings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
-  <header>
-    <h1>SF New Openings</h1>
-    <p class="subtitle">New restaurants, coffee shops &amp; bakeries in San Francisco</p>
-    <p class="updated" id="lastUpdated"></p>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" data-icon="utensils"></span>
+      <span class="brand-text">
+        <span class="brand-name">SF New Openings</span>
+        <span class="brand-tagline">Good food · Happy days · San Francisco</span>
+      </span>
+    </a>
+    <nav class="nav-pill" aria-label="Sections">
+      <a class="nav-link" href="#discover">Discover</a>
+      <a class="nav-link" href="#newOpenings">New Openings</a>
+      <a class="nav-link" href="#map">Map</a>
+      <button class="nav-search" id="navSearch" type="button" aria-label="Search" data-icon="search"></button>
+    </nav>
   </header>
 
-  <div class="controls">
-    <input type="text" id="search" placeholder="Search by name or neighborhood…">
-    <div class="filters" id="filters">
-      <button class="filter-btn active" data-category="all">All</button>
-      <button class="filter-btn" data-category="restaurant">Restaurants</button>
-      <button class="filter-btn" data-category="coffee">Coffee Shops</button>
-      <button class="filter-btn" data-category="bakery">Bakeries</button>
-    </div>
-  </div>
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Discover new places to eat in <span class="hero-accent">San Francisco</span></h1>
+        <p class="hero-sub">Fresh restaurants, cozy coffee shops &amp; bakeries — newly opened and picked for your next outing.</p>
+        <form class="search-pill" id="searchForm" role="search">
+          <span class="search-icon" data-icon="search"></span>
+          <input type="text" id="search" placeholder="Search by name, cuisine, or neighborhood…" aria-label="Search places">
+          <button class="search-btn" type="submit" aria-label="Show results" data-icon="search"></button>
+        </form>
+        <p class="updated" id="lastUpdated"></p>
+      </div>
+      <div class="hero-art">
+        <img src="images/hero.png" alt="Watercolor illustration of the Golden Gate Bridge, the downtown skyline and a cable car" width="690" height="300">
+      </div>
+    </section>
 
-  <div id="map" class="map"></div>
+    <section class="section" id="newOpenings">
+      <div class="section-head">
+        <h2>New Openings</h2>
+        <button class="view-all" id="viewAllNew" type="button">View all →</button>
+      </div>
+      <div class="strip" id="strip"></div>
+    </section>
 
-  <main id="grid" class="grid"></main>
+    <section class="section" id="discover">
+      <div class="categories" id="filters">
+        <button class="category-tile active" type="button" data-category="all">
+          <span class="tile-icon all" data-icon="grid"></span>
+          <span class="tile-label">All Spots</span>
+        </button>
+        <button class="category-tile" type="button" data-category="restaurant">
+          <span class="tile-icon restaurant" data-icon="utensils"></span>
+          <span class="tile-label">Restaurants</span>
+        </button>
+        <button class="category-tile" type="button" data-category="coffee">
+          <span class="tile-icon coffee" data-icon="cup"></span>
+          <span class="tile-label">Coffee Shops</span>
+        </button>
+        <button class="category-tile" type="button" data-category="bakery">
+          <span class="tile-icon bakery" data-icon="croissant"></span>
+          <span class="tile-label">Bakeries</span>
+        </button>
+      </div>
 
-  <div class="pagination">
-    <button id="loadMore" class="load-more-btn" hidden></button>
-  </div>
+      <div class="section-head">
+        <h2>Freshly discovered <span class="badge badge-sakura">Updated weekly</span></h2>
+        <div class="chips">
+          <select id="cuisine" class="chip chip-select" aria-label="Filter by cuisine">
+            <option value="all">All cuisines</option>
+          </select>
+          <button class="chip chip-toggle" id="newOnly" type="button" aria-pressed="false">✦ New this month</button>
+        </div>
+      </div>
 
-  <p id="empty" class="empty" hidden>No places match your filters.</p>
+      <div id="map" class="map"></div>
 
-  <footer>
+      <div id="grid" class="grid"></div>
+
+      <div class="pagination">
+        <button id="loadMore" class="load-more-btn" type="button" hidden></button>
+      </div>
+
+      <p id="empty" class="empty" hidden>No places match your filters.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-tagline">Good food · Happy days · San Francisco</p>
     <p>Data refreshed weekly. <a href="https://github.com/" target="_blank" rel="noopener">View source</a></p>
   </footer>
 
