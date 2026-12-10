@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05",
+  "lastUpdated": "2026-12-10",
   "places": [
     {
       "name": "Stray Dog",
@@ -237,6 +237,26 @@
       "lat": 37.7879,
       "lng": -122.4006,
       "website": "https://www.opentable.com/r/sutro-hall-san-francisco"
+    },
+    {
+      "name": "EN",
+      "category": "restaurant",
+      "neighborhood": "Financial District (115 Sansome St)",
+      "description": "Sake-focused omakase counter from chef Ingi \"Shota\" Son, taking over the former home of his restaurant The Shota in the Financial District.",
+      "openDate": "2026-12-08",
+      "source": "https://www.sfchronicle.com/food/article/en-sf-opens-22571386.php",
+      "lat": 37.791,
+      "lng": -122.4013
+    },
+    {
+      "name": "Al Carajo Breakfast Burrito (Lower Nob Hill)",
+      "category": "restaurant",
+      "neighborhood": "Lower Nob Hill (683 Geary St)",
+      "description": "Second location of the Mission's Yucatán-influenced breakfast burrito shop, taking over the former Bandit space with an official opening on December 7.",
+      "openDate": "2026-12-07",
+      "source": "https://sfist.com/2026/12/04/this-week-in-food-more-breakfast-burritos/",
+      "lat": 37.7857,
+      "lng": -122.4142
     }
   ]
 }
