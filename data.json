@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05",
+  "lastUpdated": "2026-12-31",
   "places": [
     {
       "name": "Stray Dog",
@@ -101,7 +101,7 @@
       "website": "https://rizeupsourdough.com/"
     },
     {
-      "name": "Kopê House",
+      "name": "Kop\u00ea House",
       "category": "coffee",
       "neighborhood": "Hayes Valley (546 Laguna St)",
       "description": "Barista-run cafe serving cocktail-inspired coffee drinks (red bean, black cherry, passion fruit chocolate cappuccino) alongside teas and pastries.",
@@ -237,6 +237,17 @@
       "lat": 37.7879,
       "lng": -122.4006,
       "website": "https://www.opentable.com/r/sutro-hall-san-francisco"
+    },
+    {
+      "name": "Lucania",
+      "category": "restaurant",
+      "neighborhood": "Embarcadero (Ferry Building, Suite 36)",
+      "description": "Southern Italian restaurant from the A16 team spotlighting the cuisine of Basilicata (historically called Lucania), occupying the former MarketBar space at the Ferry Building.",
+      "openDate": "2026-11-19",
+      "source": "https://sfstandard.com/2026/12/21/lucania-sf-new-italian-restaurant-a16/",
+      "lat": 37.7955,
+      "lng": -122.3937,
+      "website": "https://www.opentable.com/r/lucania-san-francisco"
     }
   ]
 }
